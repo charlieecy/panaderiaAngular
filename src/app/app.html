@@ -1,0 +1,76 @@
+<div class="cabecera">
+  <div class="logo">
+    <img src="logo.jpg" alt="Logo de la panadería" />
+  </div>
+  <div class="contacto">
+    <p>Panadería Carlos S.A.</p>
+    <p>Avda Juan Carlos I nº 30</p>
+    <p>28915 Leganés</p>
+    <p>91 680 35 47</p>
+  </div>
+</div>
+
+<div class="menuAdd">
+  <div class="pan">
+    <label for="panes">Producto</label>
+    <select name="panes" id="panes" [(ngModel)]="selectedProduct" (change)="changePrice()">
+      <option>Pistola</option>
+      <option>Baguette</option>
+      <option>Chapata</option>
+    </select>
+  </div>
+
+  <div class="precio">
+    <label for="precios">Precio</label>
+    <input type="text" disabled name="precios" id="precios" [value]="price.toFixed(2) + ' €'" />
+  </div>
+
+  <div class="cantidad">
+    <label for="cantidad">Cantidad</label>
+    <input type="number" name="cantidad" id="cantidad" [(ngModel)]="quantity" />
+  </div>
+
+  <div class="add">
+    <input type="button" name="addButton" id="addButton" (click)="addProduct()" value="Añadir" />
+  </div>
+</div>
+
+<div id="table" name="table">
+  <table>
+    <thead>
+      <tr>
+        <th>Producto</th>
+        <th>Precio</th>
+        <th>Cantidad</th>
+        <th>Importe</th>
+        <th>Borrar</th>
+      </tr>
+    </thead>
+    <tbody id="ticket">
+      <tr *ngFor="let producto of productos">
+        <td>{{ producto.name }}</td>
+        <td>{{ producto.price?.toFixed(2) }} €</td>
+        <td>{{ producto.quantity }}</td>
+        <td class="importe">{{ producto.total?.toFixed(2) }} €</td>
+        <td>
+          <input type="checkbox" class="delete" [(ngModel)]="producto.selected" />
+        </td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td></td>
+        <td></td>
+        <td>Total</td>
+        <td id="aPagar">{{ calculateTotal().toFixed(2) }} €</td>
+        <td>
+          <button (click)="deleteLine()" class="delete-btn">🗑️</button>
+        </td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+
+<div class="print">
+  <input type="button" name="printButton" id="printButton" (click)="printTicket()" value="Imprimir" />
+</div>
